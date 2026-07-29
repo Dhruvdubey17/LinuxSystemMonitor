@@ -1,0 +1,13 @@
+[Unit]
+Description=Linux System Monitor (Prometheus exporter)
+After=network.target
+
+[Service]
+# Build with make, then copy the binary to /opt/linux-system-monitor first.
+ExecStart=/opt/linux-system-monitor/monitor --listen :9101 --interval 5
+Restart=on-failure
+# Runs unprivileged; reading /proc and /sys needs no special rights.
+DynamicUser=yes
+
+[Install]
+WantedBy=multi-user.target
